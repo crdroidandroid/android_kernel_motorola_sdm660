@@ -2,6 +2,7 @@
 #include "../../sdm630.dtsi"
 #include "../moto-common.dtsi"
 #include "../external-codec.dtsi"
+#include "../payton/audio.dtsi"
 #include "pinctrl.dtsi"
 #include "dsi-panel-mot-tianma-593-1080p-vid.dtsi"
 #include "dsi-panel-mot-auo-593-1080p-vid.dtsi"
@@ -117,7 +118,11 @@
 	status = "okay";
 	nq@28 {
 		compatible = "qcom,nq-nci";
-		status = "/chosen", "mmi,nfc", "true";
+		/*
+		 * 4.4 gated this on the bootloader's /chosen/mmi,nfc through a
+		 * Motorola-only status syntax that 4.19 reads as disabled.
+		 */
+		status = "okay";
 		reg = <0x28>;
 		qcom,nq-irq = <&tlmm 28 0x00>;
 		qcom,nq-ven = <&tlmm 29 0x00>;
@@ -406,6 +411,24 @@
 				cirrus,micd-manual-debounce = <3>;
 				cirrus,jd-alt-jd2;
 			};
+		};
+	};
+};
+
+/*
+ * Same CS47L35 + CS35L35 audio as payton (the shared 4.4
+ * sdm660-moto-audio.dtsi), with the evert jack and mic input setup.
+ */
+&cs47l35 {
+	cirrus,inmode = <
+		0 0 0 1
+		0 0 0 0
+	>;
+
+	cirrus,accdet {
+		acc@1 {
+			/delete-property/ cirrus,micd-clamp-mode;
+			cirrus,micd-manual-debounce = <3>;
 		};
 	};
 };

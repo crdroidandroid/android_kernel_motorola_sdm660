@@ -97,7 +97,10 @@ qcom,mdss-dsi-reset-sequence = <1 10>, <0 5>, <1 35>;
 qcom,mdss-dsi-lp11-init;
 qcom,mdss-dsi-tx-eot-append;
 
-qcom,esd-check-enabled;
+/*
+ * No qcom,esd-check-enabled: on 4.19 the 0x0A status read fails every check,
+ * so the panel was reset every ~5 s (visible flicker).
+ */
 qcom,mdss-dsi-panel-status-check-mode = "reg_read";
 qcom,mdss-dsi-panel-status-read-length = <1>;
 qcom,mdss-dsi-panel-status-command = [06 01 00 01 00 00 01 0A];
