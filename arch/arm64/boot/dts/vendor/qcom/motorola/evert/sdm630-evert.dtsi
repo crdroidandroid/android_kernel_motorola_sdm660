@@ -307,12 +307,16 @@
 	};
 };
 
+/*
+ * Stock values for evert's LRA (resonance near 235 Hz), under the
+ * property names qti-haptics reads. Dropping the variable play rate
+ * makes every effect play at that resonance too.
+ */
 &pm660_haptics {
-	qcom,wave-shape = "sine";
 	qcom,vmax-mv = <2545>;
-	qcom,ilim-ma = <100>;
-	qcom,wave-play-rate-us = <4255>;
-	qcom,brake-pattern = [03 03 00 00];
+	qcom,play-rate-us = <4255>;
+	qcom,lra-resonance-sig-shape = "sine";
+	/delete-property/ qcom,lra-allow-variable-play-rate;
 };
 
 &soc{
