@@ -1902,6 +1902,7 @@
 				"qcom,shutdown-ack";
 
 		/* Outputs to mss */
+		qcom,smem-id = <421>;
 		qcom,smem-states = <&modem_smp2p_out 0>;
 		qcom,smem-state-names = "qcom,force-stop";
 
