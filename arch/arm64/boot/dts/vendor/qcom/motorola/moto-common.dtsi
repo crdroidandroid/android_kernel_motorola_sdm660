@@ -114,8 +114,13 @@
 };
 
 // Misc
+/*
+ * Reserve this at boot: allocating 5 MiB from the shared CMA pool can take
+ * seconds, and evert's modem gives up about 350 ms after asking for it.
+ */
 &mem_client_3_size {
 	qcom,peripheral-size = <0x500000>;
+	qcom,allocate-boot-time;
 };
 
 // Sensors
